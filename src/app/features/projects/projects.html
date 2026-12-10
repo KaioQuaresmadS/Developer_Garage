@@ -10,13 +10,13 @@
   <div class="cars">
     @for (project of projects; track project.slug; let i = $index) {
       <article class="car-tile">
+        <!-- Evita carregamento tardio no celular; no PC, mantém a foto oculta e adiada. -->
         <img
           class="car-image"
           [src]="project.image"
           [alt]="'Imagem do projeto ' + project.name"
           width="150"
           height="150"
-          <!-- Evita carregamento tardio no celular; no PC, mantém a foto oculta e adiada. -->
           [attr.loading]="responsive.mobile() ? 'eager' : 'lazy'"
         />
 
