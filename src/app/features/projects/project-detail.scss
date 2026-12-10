@@ -1,0 +1,243 @@
+.case {
+  display: block;
+  min-width: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 0 0;
+}
+.case-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-bottom: 14px;
+}
+.case-top a,
+.case-top small {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 9px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+.back {
+  padding: 0 10px;
+  border: 1px solid var(--line);
+}
+.case-top small {
+  or: var(--muted);
+}
+.case-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  align-items: start;
+  gap: 24px;
+  min-width: 0;
+}
+.case-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.eyebrow {
+  color: var(--accent);
+  font: 500 10px var(--font-mono);
+  letter-spacing: 0.11em;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+h1 {
+  min-width: 0;
+  margin: 8px 0;
+  font: 800 clamp(44px, 6vw, 78px)/0.86 var(--font-display);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+h1 span {
+  color: var(--accent);
+}
+.project-status {
+  flex: 0 0 auto;
+  padding: 5px 7px;
+  border: 1px solid #7d8e70;
+  color: #c3d0a9;
+  font: 8px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.project-status.production {
+  border-color: #a96c37;
+  color: #ffc080;
+}
+.summary {
+  margin: 0 0 14px;
+  font: 400 clamp(16px, 1.6vw, 20px)/1.4 var(--font-body);
+}
+.details {
+  min-width: 0;
+}
+.details section {
+  min-width: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.details b {
+  color: var(--accent);
+  font: 500 10px var(--font-mono);
+  letter-spacing: 0.1em;
+}
+.details p,
+.details ol {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font: 400 13px/1.48 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.details ol {
+  padding-left: 18px;
+}
+.details li {
+  padding-left: 2px;
+  margin-bottom: 4px;
+}
+.stack-block {
+  margin-top: 8px;
+}
+.access-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 12px;
+  background: var(--accent);
+  color: #111;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+app-figure-frame {
+  min-width: 0;
+  height: min(68dvh, 650px);
+  min-height: 360px;
+}
+app-figure-frame img {
+  width: 100%;
+  height: 0;
+}
+.case-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 8px var(--font-mono);
+  letter-spacing: 0.1em;
+}
+.missing {
+  min-height: 60dvh;
+  padding: 8vw;
+}
+.missing a {
+  color: var(--accent);
+}
+/* Tablets: imagem em cima e conteúdo dividido em duas colunas. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .case-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+  app-figure-frame {
+    grid-column: 1/-1;
+    grid-row: 1;
+    height: 36dvh;
+    min-height: 260px;
+  }
+  .case-content {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 22px;
+  }
+  .intro {
+    grid-column: 1;
+  }
+  .details {
+    grid-column: 2;
+  }
+  h1 {
+    font-size: clamp(50px, 7vw, 68px);
+  }
+}
+/* Celular: leitura em coluna, com a imagem entre resumo e detalhes. */
+@media (max-width: 599px) {
+  .case {
+    padding-top: 4px;
+  }
+  .case-top {
+    margin-bottom: 8px;
+  }
+  .case-top a,
+  .case-top small {
+    font-size: 8px;
+  }
+  .case-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .case-content {
+    display: contents;
+  }
+  .intro {
+    order: 0;
+  }
+  app-figure-frame {
+    order: 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+  app-figure-frame img {
+    height: auto;
+    flex: none;
+    object-fit: cover;
+  }
+  .details {
+    order: 2;
+    width: 100%;
+  }
+  h1 {
+    font-size: clamp(44px, 12vw, 58px);
+  }
+  .summary {
+    margin-bottom: 0;
+    font-size: clamp(16px, 4.2vw, 20px);
+  }
+  .details section {
+    padding: 9px 0;
+  }
+  .details p,
+  .details ol {
+    font-size: 13px;
+  }
+  .case-footer {
+    margin-top: 10px;
+    font-size: 8px;
+  }
+}
+/* Imagem panorâmica no celular em paisagem. */
+@media (max-width: 599px) and (orientation: landscape) {
+  app-figure-frame img {
+    aspect-ratio: 16/7;
+  }
+}

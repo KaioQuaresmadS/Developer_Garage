@@ -1,0 +1,56 @@
+<section class="collection" aria-label="Garagem com três projetos">
+  <!-- Título da coleção acima dos três conjuntos de imagem e botão. -->
+  <header class="collection-heading">
+    <p class="eyebrow">A COLEÇÃO</p>
+    <h1>TRABALHOS SELECIONADOS<span>.</span></h1>
+    <p class="subtitle">Escolha um carro para explorar o projeto.</p>
+  </header>
+
+  <!-- Cada projeto mostra primeiro sua imagem e depois o botão de acesso. -->
+  <div class="cars">
+    @for (project of projects; track project.slug; let i = $index) {
+      <article class="car-tile">
+        <img
+          class="car-image"
+          [src]="project.image"
+          [alt]="'Imagem do projeto ' + project.name"
+          width="150"
+          height="150"
+          <!-- Evita carregamento tardio no celular; no PC, mantém a foto oculta e adiada. -->
+          [attr.loading]="responsive.mobile() ? 'eager' : 'lazy'"
+        />
+
+        <a
+          class="car"
+          [routerLink]="['/projeto', project.slug]"
+          [class.selected]="active() === i"
+          (mouseenter)="active.set(i)"
+        >
+          <span class="number">0{{ project.index }}</span>
+          <span class="card-copy">
+            <strong>{{ project.name }}</strong>
+            <small>{{ project.category }}</small>
+            <span
+              class="project-status"
+              [class.production]="project.status === 'Em produção'"
+              >{{ project.status }}</span
+            >
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- A nota e o botão de fechar ficam fora do quadro da coleção. -->
+<section class="collection-footer">
+  <div class="collection-note">
+    <span class="note-icon" aria-hidden="true">↗</span>
+    <p>
+      <strong>TRÊS PROJETOS EM EXPOSIÇÃO</strong>
+      <small>Escolha um veículo para abrir o estudo de caso.</small>
+    </p>
+  </div>
+  <a class="close-garage" routerLink="/">FECHAR A GARAGEM <span>↓</span></a>
+</section>

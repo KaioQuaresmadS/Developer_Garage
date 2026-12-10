@@ -1,0 +1,51 @@
+@use "styles/tokens";
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+body {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at center, #201b18, var(--bg) 70%);
+  overscroll-behavior-x: none;
+}
+button,
+a {
+  font: inherit;
+}
+a {
+  color: inherit;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--accent);
+  color: #111;
+}
+/* Desativa movimento globalmente para mudanças instantâneas em qualquer dispositivo. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+/* Regras globais para telas pequenas e acessibilidade de movimento. */
+@media (max-width: 599px) {
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+}

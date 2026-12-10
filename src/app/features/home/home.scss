@@ -1,0 +1,74 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.under {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.under > button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  background: #191715;
+  color: var(--accent);
+  font-size: 18px;
+  cursor: pointer;
+}
+.under > div {
+  min-width: 0;
+}
+.under strong,
+.under small {
+  display: block;
+  font: 10px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.under small {
+  margin-top: 5px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+.under aside {
+  font: 9px var(--font-mono);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.under aside b {
+  margin-right: 8px;
+  color: var(--accent);
+  font: 700 20px var(--font-display);
+}
+/* Empilha os elementos de apoio no celular sem alterar o hero desktop. */
+@media (max-width: 599px) {
+  .under {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px 2px;
+    gap: 8px;
+  }
+  .under > button {
+    display: none;
+  }
+  .under strong {
+    font-size: 9px;
+  }
+  .under small {
+    max-width: 25ch;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .under aside {
+    font-size: 8px;
+  }
+}
+/* Reorganiza o rodapé do hero quando o celular está na horizontal. */
+@media (max-width: 599px) and (orientation: landscape) {
+  .under {
+    padding: 8px 2px;
+  }
+}

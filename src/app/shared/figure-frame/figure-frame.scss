@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.figure-frame {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  background: #171513;
+}
+img {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  object-fit: cover;
+  background: #211b17;
+}
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 8px 11px;
+  border-top: 1px solid var(--line);
+  font: 9px var(--font-mono);
+  letter-spacing: 0.06em;
+}
+figcaption b {
+  color: var(--accent);
+}
+figcaption span {
+  color: var(--muted);
+  text-align: right;
+}
+/* No celular, deixa a imagem usar sua proporção natural 4:3. */
+@media (max-width: 599px) {
+  img {
+    width: 100%;
+    height: auto;
+    flex: none;
+    object-fit: cover;
+  }
+}
+/* Em paisagem, usa uma imagem mais panorâmica. */
+@media (max-width: 599px) and (orientation: landscape) {
+  img {
+    aspect-ratio: 16/7;
+  }
+}

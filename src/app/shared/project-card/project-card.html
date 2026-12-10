@@ -1,0 +1,24 @@
+<a
+  class="project-card"
+  [class.list]="layout() === 'list'"
+  [class.vertical]="layout() === 'vertical'"
+  [class.desktop]="layout() === 'desktop'"
+  [class.selected]="selected()"
+  [routerLink]="['/projeto', project().slug]"
+  [attr.aria-label]="project().name + ' — ' + project().category"
+>
+  <span class="thumbnail" aria-hidden="true">
+    <img [src]="project().image" alt="" />
+  </span>
+  <span class="number">0{{ project().index }}</span>
+  <span class="card-copy">
+    <strong>{{ project().name }}</strong>
+    <small>{{ project().category }}</small>
+    <span
+      class="project-status"
+      [class.production]="project().status === 'Em produção'"
+      >{{ project().status }}</span
+    >
+  </span>
+  <span class="arrow" aria-hidden="true">↗</span>
+</a>

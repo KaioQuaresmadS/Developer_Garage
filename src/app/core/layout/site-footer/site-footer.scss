@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 0 max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 8px var(--font-mono);
+  letter-spacing: 0.1em;
+}
+.archive {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.index {
+  flex: 0 0 auto;
+  text-align: right;
+  white-space: nowrap;
+}
+/* Mantém arquivo e índice alinhados com tipografia menor no celular. */
+@media (max-width: 599px) {
+  footer {
+    font-size: 7px;
+    gap: 10px;
+  }
+  .archive {
+    max-width: 68%;
+  }
+}

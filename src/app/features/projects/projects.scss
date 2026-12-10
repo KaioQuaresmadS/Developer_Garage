@@ -1,0 +1,352 @@
+/* Quadro base da coleção; em responsivo, o fundo será trocado pelas fotos dos projetos. */
+.collection {
+  position: relative;
+  width: 100%;
+  min-height: 73dvh;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #39332d;
+  background: url(../../../../public/assets/garage/garage-wide.png) no-repeat;
+}
+
+/* Acabamentos industriais que contornam o quadro, sem cobrir as imagens. */
+.collection::before {
+  position: absolute;
+  z-index: 3;
+  top: 11px;
+  right: 14px;
+  left: 14px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    115deg,
+    var(--accent) 0 4px,
+    transparent 4px 10px
+  );
+  mask-image: linear-gradient(90deg, #000 0 8%, transparent 8% 92%, #000 92%);
+  content: "";
+  pointer-events: none;
+}
+
+.collection::after {
+  position: absolute;
+  z-index: 4;
+  inset: 5px;
+  border: 1px solid #e6d6c01c;
+  background:
+    radial-gradient(circle, #8b7864 0 2px, transparent 2.5px) top left/9px 9px no-repeat,
+    radial-gradient(circle, #8b7864 0 2px, transparent 2.5px) top right/9px 9px no-repeat,
+    radial-gradient(circle, #8b7864 0 2px, transparent 2.5px) bottom left/9px 9px no-repeat,
+    radial-gradient(circle, #8b7864 0 2px, transparent 2.5px) bottom right/9px 9px no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+/* Cabeçalho do quadro. O tamanho do título cresce de forma fluida. */
+.collection-heading {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: var(--accent);
+  font: 600 10px var(--font-mono);
+  letter-spacing: 0.16em;
+}
+
+.eyebrow::before {
+  color: var(--accent);
+  content: "/";
+  font: 700 13px var(--font-mono);
+}
+
+.collection-heading h1 {
+  margin: 0;
+  font: 800 clamp(1.9rem, 4vw, 3.25rem) / 0.95 var(--font-display);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px #0008;
+}
+
+.collection-heading h1 span {
+  color: var(--accent);
+}
+
+.subtitle {
+  margin: 9px 0 0;
+  color: var(--text);
+  font: 400 13px / 1.4 var(--font-body);
+}
+
+/* Grade: cada coluna contém imagem 150 × 150 e, logo abaixo, seu botão. */
+.cars {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(16px, 2.2vw, 28px);
+  margin-top: 30%;
+}
+
+.car-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+}
+
+/* No layout base, esconde as fotos; os botões continuam visíveis no desktop. */
+.car-image {
+  display: none;
+  width: 150px;
+  height: 150px;
+  max-width: 100%;
+  border: 1px solid #59483c;
+  object-fit: cover;
+  background: #171513;
+}
+
+/* Botão individual que abre o estudo de caso correspondente. */
+.car {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100%, 320px);
+  min-width: 0;
+  min-height: 64px;
+  padding: 8px 38px 8px 52px;
+  border: 1px solid #59483c;
+  border-top: 2px solid var(--accent);
+  background: #171513ed;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.car:hover,
+.car.selected,
+.car:focus-visible {
+  border-color: var(--accent);
+  background: #1a1613f5;
+}
+
+.number {
+  position: absolute;
+  left: 10px;
+  padding-right: 9px;
+  border-right: 1px solid #554238;
+  color: var(--accent);
+  font: 700 12px var(--font-mono);
+}
+
+.card-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.card-copy strong {
+  overflow-wrap: anywhere;
+  font: 800 18px / 0.95 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.card-copy small {
+  color: #c2b7a8;
+  font: 8px var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
+.project-status {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 2px 4px;
+  border: 1px solid #7d8e70;
+  color: #c3d0a9;
+  font: 7px var(--font-mono);
+  text-transform: uppercase;
+}
+
+.project-status.production {
+  border-color: #a96c37;
+  color: #ffc080;
+}
+
+.arrow {
+  position: absolute;
+  right: 12px;
+  color: var(--accent);
+  font: 14px var(--font-mono);
+}
+
+/* A nota e o botão para fechar a garagem permanecem fora do quadro. */
+.collection-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 66px;
+  margin: 0;
+  padding: 11px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.collection-note {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.note-icon {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  color: var(--accent);
+}
+
+.collection-note p {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+  margin: 0;
+}
+
+.collection-note strong,
+.collection-note small,
+.close-garage {
+  font: 9px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.collection-note small {
+  color: var(--muted);
+}
+
+.close-garage {
+  flex: 0 0 auto;
+  padding: 10px 12px;
+  border: 1px solid #665043;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.close-garage span {
+  margin-left: 12px;
+  color: var(--accent);
+}
+
+.close-garage:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Tablets: usa duas colunas e centraliza o último projeto na linha final. */
+@media (max-width: 850px) {
+  .collection {
+    min-height: 0;
+    padding: 32px 24px;
+    /* Retira o panorama nesse breakpoint; os car-image individuais ficam visíveis. */
+    background: #111;
+  }
+
+  /* Tablet e celular: exibe cada foto em um quadro responsivo de 150 × 150. */
+  .car-image {
+    display: block;
+    width: 300px;
+    height: 150px;
+    max-width: 100%;
+    border: 1px solid #59483c;
+    object-fit: cover;
+    background: #171513;
+  }
+
+  .cars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+    margin-top: 32px;
+  }
+
+  .car-tile:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .collection-footer {
+    gap: 10px;
+  }
+}
+
+/* Celulares: empilha os três pares e mantém as fotos em 150 × 150. */
+@media (max-width: 599px) {
+  .collection {
+    padding: 28px 16px;
+  }
+
+  .collection-heading h1 {
+    font-size: clamp(1.8rem, 9vw, 2.4rem);
+  }
+
+  .cars {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 26px;
+  }
+
+  .car-tile:last-child {
+    grid-column: auto;
+  }
+
+  .car {
+    width: min(100%, 320px);
+  }
+
+  .collection-footer {
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .collection-note small {
+    max-width: 20ch;
+  }
+
+  .close-garage {
+    padding: 10px 8px;
+  }
+}
+
+/* Em celular deitado, aproveita a largura com três colunas compactas. */
+@media (max-width: 599px) and (orientation: landscape) {
+  .collection {
+    padding-inline: 12px;
+  }
+
+  .cars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .car-tile:last-child {
+    grid-column: auto;
+  }
+
+  .car-image {
+    width: 300px;
+    height: 150px;
+    max-width: 100%;
+  }
+
+  .car {
+    padding-inline: 38px 28px;
+  }
+}

@@ -1,0 +1,37 @@
+:host {
+  display: block;
+}
+.garage-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 8px var(--font-mono);
+  letter-spacing: 0.11em;
+}
+.state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: var(--text);
+}
+.state i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #706a63;
+}
+.state i.open {
+  background: var(--accent);
+  box-shadow: 0 0 8px #ff6b3580;
+}
+/* Ajusta a altura e o texto do indicador em celulares estreitos. */
+@media (max-width: 479px) {
+  .garage-status {
+    min-height: 34px;
+    font-size: 7px;
+  }
+}

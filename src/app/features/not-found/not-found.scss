@@ -1,0 +1,27 @@
+﻿section {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6vw;
+}
+small {
+  font: 11px monospace;
+  color: var(--accent);
+}
+h1 {
+  font: 900 clamp(3rem, 8vw, 7rem)/0.9 "Arial Narrow";
+  margin: 20px 0;
+}
+h1 span {
+  color: var(--accent);
+}
+p {
+  color: var(--muted);
+}
+a {
+  color: var(--accent);
+  margin-top: 20px;
+  font: 12px monospace;
+  text-decoration: none;
+}

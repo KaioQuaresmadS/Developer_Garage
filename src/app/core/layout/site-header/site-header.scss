@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  text-decoration: none;
+  font: 800 1.05rem var(--font-display);
+  letter-spacing: 0.04em;
+}
+.brand-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  background: var(--accent);
+}
+.brand-icon i {
+  height: 2px;
+  background: #111;
+}
+.site-header p {
+  margin: 0;
+  color: var(--muted);
+  font: 8px var(--font-mono);
+  letter-spacing: 0.12em;
+}
+.site-header p i {
+  padding: 0 10px;
+  color: var(--accent);
+  font-style: normal;
+}
+/* Simplifica o cabeçalho no celular e libera espaço para a marca. */
+@media (max-width: 479px) {
+  .site-header {
+    min-height: 56px;
+  }
+  .site-header p .portfolio {
+    display: none;
+  }
+  .brand {
+    font-size: 1rem;
+  }
+}

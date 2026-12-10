@@ -1,0 +1,76 @@
+@if (project(); as p) {
+<section class="case">
+  <div class="case-top">
+    <a class="back" routerLink="/garagem">← VOLTAR À GARAGEM</a>
+    <small>0{{ p.index }} / 03</small>
+  </div>
+  <div class="case-layout">
+    <article class="case-content">
+      <div class="intro">
+        <small class="eyebrow">{{ p.eyebrow }}</small>
+        <div class="title-row">
+          <h1>{{ p.name }}<span>.</span></h1>
+          <span
+            class="project-status"
+            [class.production]="p.status === 'Em produção'"
+            >{{ p.status }}</span
+          >
+        </div>
+        <p class="summary">{{ p.summary }}</p>
+      </div>
+      <div class="details">
+        <section>
+          <b>O DESAFIO</b>
+          <p>{{ p.challenge }}</p>
+        </section>
+        <section>
+          <b>A SOLUÇÃO</b>
+          <p>{{ p.solution }}</p>
+        </section>
+        @if (p.scope?.length) {
+        <section>
+          <b>ESCOPO</b>
+          <ol>
+            @for (item of p.scope; track item) {
+            <li>{{ item }}</li>
+            }
+          </ol>
+        </section>
+        }
+        <section>
+          <b>O QUE ENTREGUEI</b>
+          <ol>
+            @for (item of p.delivered; track item) {
+            <li>{{ item }}</li>
+            }
+          </ol>
+        </section>
+        <div class="stack-block">
+          <b>STACK</b>
+          <app-stack-chips [items]="p.stack" />
+        </div>
+        @if (p.links.demo || p.links.repo) {
+        <a
+          class="access-link"
+          [href]="p.links.demo || p.links.repo"
+          target="_blank"
+          rel="noreferrer"
+          >ACESSAR O LINK ↗</a
+        >
+        }
+      </div>
+    </article>
+    <app-figure-frame
+      [image]="p.image"
+      [alt]="'Imagem de ' + p.name"
+      [caption]="p.figCaption"
+    />
+  </div>
+  <app-project-nav [previous]="previous()" [next]="next()" />
+</section>
+} @else {
+<section class="missing">
+  <h1>Projeto não encontrado<span>.</span></h1>
+  <a routerLink="/garagem">Voltar à garagem</a>
+</section>
+}

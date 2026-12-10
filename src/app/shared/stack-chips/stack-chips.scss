@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 7px 0 10px;
+}
+span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 6px 7px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: 10px var(--font-mono);
+}

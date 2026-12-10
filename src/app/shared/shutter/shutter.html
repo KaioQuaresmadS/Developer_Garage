@@ -1,0 +1,34 @@
+﻿<section
+  class="shutter-stage"
+  [class.opening]="state() === 'open'"
+  [class.dragging]="state() === 'dragging'"
+  [style.--drag-progress]="dragProgress() + '%'"
+>
+  <div class="shutter" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <small class="eyebrow">/ DESENVOLVEDOR FULLSTACK</small>
+    <h1>THE<br />GARAGE<span>.</span></h1>
+    <p>Uma oficina digital</p>
+    <button class="open-button" type="button" (click)="open()">
+      ABRIR A GARAGEM <span>↑</span>
+    </button>
+    <button class="sr-only" type="button" (click)="open()">
+      Abrir a garagem
+    </button>
+  </div>
+  <app-profile-card />
+  <div class="hazard" aria-hidden="true"></div>
+  <button
+    class="gate-handle"
+    [class.coarse-pointer]="responsive.coarsePointer()"
+    type="button"
+    aria-label="Deslize ou toque para abrir o portão"
+    (pointerdown)="pointerDown($event)"
+    (pointermove)="pointerMove($event)"
+    (pointerup)="pointerUp($event)"
+    (pointercancel)="pointerUp($event)"
+    (click)="open()"
+  >
+    <span></span><small>DESLIZE PARA CIMA ↑</small>
+  </button>
+</section>

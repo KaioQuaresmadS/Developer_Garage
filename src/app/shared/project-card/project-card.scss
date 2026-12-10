@@ -1,0 +1,151 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.project-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 78px 34px minmax(0, 1fr) 24px;
+  align-items: center;
+  min-width: 0;
+  min-height: 76px;
+  overflow: hidden;
+  color: var(--text);
+  text-decoration: none;
+  background: #171513ed;
+  border: 1px solid #59483c;
+  border-top: 1px solid var(--accent);
+}
+.project-card:hover,
+.project-card:focus-visible,
+.project-card.selected {
+  border-color: var(--accent);
+}
+.thumbnail {
+  display: block;
+  align-self: stretch;
+  min-width: 0;
+  overflow: hidden;
+  background: #211b17;
+}
+.thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 76px;
+  object-fit: cover;
+}
+.number {
+  justify-self: center;
+  color: var(--accent);
+  font: 700 15px var(--font-display);
+}
+.card-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+  padding: 8px 0;
+}
+.card-copy strong {
+  overflow-wrap: anywhere;
+  font: 700 clamp(16px, 2vw, 20px)/0.95 var(--font-display);
+  text-transform: uppercase;
+}
+.card-copy small {
+  color: var(--muted);
+  font: 9px var(--font-mono);
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+.project-status {
+  align-self: flex-start;
+  max-width: 100%;
+  margin-top: 3px;
+  padding: 2px 4px;
+  border: 1px solid #7d8e70;
+  color: #c3d0a9;
+  font: 8px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.project-status.production {
+  border-color: #a96c37;
+  color: #ffc080;
+}
+.arrow {
+  justify-self: center;
+  color: var(--accent);
+  font: 14px var(--font-mono);
+}
+.vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+}
+.vertical .thumbnail {
+  width: 100%;
+}
+.vertical .thumbnail img {
+  min-height: 0;
+}
+.vertical .number {
+  position: absolute;
+  left: 9px;
+  bottom: 38px;
+  z-index: 1;
+  padding: 4px;
+  background: #111d;
+}
+.vertical .card-copy {
+  padding: 12px 34px;
+}
+.vertical .arrow {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+.desktop {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 24px;
+  min-height: 54px;
+  padding: 8px 10px;
+}
+.desktop .thumbnail {
+  display: none;
+}
+.desktop .card-copy {
+  padding: 0;
+}
+.desktop .card-copy strong {
+  font-size: 20px;
+}
+.desktop .number {
+  border-right: 1px solid #554238;
+  padding-right: 8px;
+}
+/* Reduz o cartão em celulares mantendo a imagem e os dados legíveis. */
+@media (max-width: 599px) {
+  .project-card {
+    min-height: 76px;
+  }
+  .card-copy strong {
+    font-size: 18px;
+  }
+}
+/* Oculta miniaturas na horizontal para dar mais largura ao texto. */
+@media (max-width: 599px) and (orientation: landscape) {
+  .thumbnail {
+    display: none;
+  }
+  .project-card {
+    grid-template-columns: 34px minmax(0, 1fr) 24px;
+  }
+}
+/* Desativa transições para usuários que preferem movimento reduzido. */
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transition: none;
+  }
+}
