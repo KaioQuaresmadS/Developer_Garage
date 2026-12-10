@@ -16,10 +16,7 @@
           [alt]="'Imagem do projeto ' + project.name"
           width="150"
           height="150"
-          <!-- Evita carregamento tardio no celular; no PC, mantém a foto oculta e adiada. -->
-          [attr.loading]="responsive.mobile() ? 'eager' : 'lazy'"
-        />
-
+          [attr.loading]="responsive.mobile() ? 'eager' : 'lazy'">
         <a
           class="car"
           [routerLink]="['/projeto', project.slug]"
